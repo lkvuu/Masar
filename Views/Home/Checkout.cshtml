@@ -24,15 +24,32 @@
 
 </style>
 
-<h2 style="text-align:center">Booking Confirmed!</h2>
-<h3 style="text-align:center">Thank you for booking with Masar Car Rental.</h3>
+<h2 style="text-align:center">Booking Summary</h2>
+
+@if (ViewBag.carName != null)
+{
+    <div style="text-align:center;">
+        <img src="@ViewBag.carImage" alt="@ViewBag.carName" width="250" height="160">
+        <p><strong>@ViewBag.carName</strong></p>
+        <p>Number of rental days: <strong>@ViewBag.days</strong></p>
+        <p>Total price: <strong>@ViewBag.totalPrice SAR</strong></p>
+    </div>
+}
+else
+{
+    <p style="text-align:center; color:red;">
+        <strong>No car selected yet.</strong>
+        <a asp-controller="Cars" asp-action="SearchForm">Search for a car</a>
+    </p>
+}
 <hr>
+
 
 <h2>Payment Details</h2>
 <form name="checkoutForm" method="post" asp-controller="Home" asp-action="Index" onreset="showCardFields()">
         
     <input type="hidden" name="booking_ref" value="BK-2026-8941">
-    <input type="hidden" name="total_price" value="135.00">
+    <input type="hidden" name="total_price" value="@ViewBag.totalPrice">
 
     <p>
         <strong>Select Payment Method:</strong><br>

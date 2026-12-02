@@ -1,46 +1,37 @@
 @model Masar.Models.Car
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Car Details";
 }
 
-<h1>Details</h1>
+<style>
+    table {
+        width: 100%;
+        text-align: center;
+        margin-top: 20px;
+    }
+</style>
+
+<h1>Car Details</h1>
+
+<table border="1">
+    <tr>
+        <th>The car</th>
+        <th>Model & Category</th>
+        <th>Specifications</th>
+        <th>Daily Rate</th>
+    </tr>
+    <tr>
+        <td><img src="@Model.image" alt="@Model.name" width="250" height="160"></td>
+        <td><strong>@Model.name</strong><br>@Model.category</td>
+        <td>@Model.specs</td>
+        <td>@Model.price SAR / day</td>
+    </tr>
+</table>
+<br>
 
 <div>
-    <h4>Car</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.name)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.name)
-        </dd>
-    </dl>
-    <dt class="col-sm-2">
-        @Html.DisplayNameFor(model => model.category)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.category)
-    </dd>
-</dl>
-<dt class="col-sm-2">
-    @Html.DisplayNameFor(model => model.price)
-</dt>
-<dd class="col-sm-10">
-    @Html.DisplayFor(model => model.price)
-</dd>
-</dl>
-<dt class="col-sm-2">
-    @Html.DisplayNameFor(model => model.image)
-</dt>
-<dd class="col-sm-10">
-    @Html.DisplayFor(model => model.image)
-</dd>
-</dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.id">Edit</a> |
+    <a asp-action="Book" asp-route-id="@Model.id" class="btn">Book Now</a>
+    <a asp-action="Edit" asp-route-id="@Model.id">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
-

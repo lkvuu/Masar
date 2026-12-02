@@ -70,6 +70,11 @@ namespace Masar.Controllers
         [Authorize]
         public IActionResult Checkout()
         {
+            ViewBag.carName = HttpContext.Session.GetString("carName");
+            ViewBag.carImage = HttpContext.Session.GetString("carImage");
+            ViewBag.days = HttpContext.Session.GetString("days");
+            ViewBag.totalPrice = HttpContext.Session.GetString("totalPrice");
+
             return View();
         }
 

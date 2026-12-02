@@ -45,6 +45,10 @@ namespace Masar.Data.Migrations
                     b.Property<double>("price")
                         .HasColumnType("float");
 
+                    b.Property<string>("specs")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("id");
 
                     b.ToTable("Car");

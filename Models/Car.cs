@@ -7,6 +7,7 @@
         public string category { get; set; }
         public double price { get; set; }
         public string image { get; set; }
+        public string specs { get; set; }
 
         public Car()
         {

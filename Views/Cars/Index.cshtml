@@ -23,6 +23,7 @@
         <tr>
             <th>The car</th>
             <th>Model & Category</th>
+            <th>Specifications</th>
             <th>Daily Rate</th>
             <th>Action</th>
         </tr>
@@ -33,12 +34,14 @@
             <tr>
                 <td><img src="@item.image" alt="@item.name" width="120" height="80"></td>
                 <td><strong>@item.name</strong><br>@item.category</td>
-                <td>@item.price SAR / day</td>
-                <td>
+                <td>@item.specs</td>
+                <td style="white-space: nowrap;">@item.price SAR / day</td>
+
+                <td style="white-space: nowrap;">
                     <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
                     <a asp-action="Details" asp-route-id="@item.id">Details</a> |
                     <a asp-action="Delete" asp-route-id="@item.id">Delete</a> |
-                    <a asp-controller="Home" asp-action="Privacy" class="book-btn">Book Now</a>
+                    <a asp-action="Book" asp-route-id="@item.id" class="book-btn">Book Now</a> 
                 </td>
             </tr>
         }

@@ -58,6 +58,34 @@ public class CarsController : Controller
         return View("Results", cars);
     }
 
+    public async Task<IActionResult> Book(int? id, int days)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var car = await _context.Car.FindAsync(id);
+        if (car == null)
+        {
+            return NotFound();
+        }
+
+        if (days < 1)
+        {
+            days = 1;
+        }
+
+        
+        HttpContext.Session.SetString("carName", car.name);
+        HttpContext.Session.SetString("carImage", car.image);
+        HttpContext.Session.SetString("days", days.ToString());
+        HttpContext.Session.SetString("totalPrice", (car.price * days).ToString());
+
+        return RedirectToAction("Privacy", "Home");
+    }
+
+
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -85,7 +113,7 @@ public class CarsController : Controller
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("id,name,category,price,image")] Car car)
+    public async Task<IActionResult> Create([Bind("id,name,category,price,image,specs")] Car car)
     {
         if (ModelState.IsValid)
         {
@@ -116,7 +144,7 @@ public class CarsController : Controller
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("id,name,category,price,image")] Car car)
+    public async Task<IActionResult> Edit(int? id, [Bind("id,name,category,price,image,specs")] Car car)
     {
         if (id != car.id)
         {

@@ -104,7 +104,7 @@ footer {
     display: inline-block;
 }
 
-.btn-danger {
+.btn.btn-danger {
     background-color: #c0392b;
 }
 

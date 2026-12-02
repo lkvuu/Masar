@@ -1,61 +1,78 @@
 ﻿@{
-    ViewData["Title"] = "Contact";
+    ViewData["Title"] = "Policy";
 }
 
 <style>
-    select {
-        font-weight: bold;
+    table {
+        margin: auto;
+        border-collapse: collapse;
+        text-align: center;
     }
 </style>
 
-@if (ViewBag.message != null)
-{
-    <p style="color: green; text-align: center;"><strong>@ViewBag.message</strong></p>
-}
-<h1>Contact Us & feedback</h1>
-<p>Please fill out this form to get in <strong>touch with us or share your feedback </strong> regarding our services</p>
+<h2>Terms & Conditions Policy</h2>
+<p>Please read our general terms and conditions carefully before renting a vehicle.</p>
+<ul>
+    <li>Drivers must be at least 21 years old with a valid driver's license.</li>
+    <li>A valid credit card is required for security deposit processing.</li>
+    <li>Sub-letting or using the vehicle for commercial racing is strictly prohibited</li>
+</ul>
+<br>
+<hr>
 
-<form name="contactForm" method="post" asp-action="Contact" onreset="formReset()">
+<h2>Return Policy</h2>
+<p>Our return policy ensures a smooth and fair process when bringing the vehicle back to our branch.</p>
+<ul>
+    <li><strong>Location: </strong> Vehicles must be returned to the agreed-upon branch location.</li>
+    <li><strong>Fuel Policy: </strong> Vehicles are delivered with a full tank and must be returned with a full tank to avoid refueling fees.</li>
+    <li><strong>Cleanliness: </strong> The vehicle interior must be kept reasonably clean and free of garbage upon return.</li>
+    <li><strong>Late Returns: </strong> A grace period of 30 minutes is allowed; after that, additional hourly charges will apply</li>
+</ul>
+<br>
+<hr>
+<h2 style="text-align: center;">Refund Rates Breakdown</h2>
+<p style="text-align: center;">
+    <button id="refundBtn" onclick="toggleRefund()">Hide Refund Table</button>
+</p>
+<table border="1" id="refundTable">
+    <tr>
+        <th>Cancellation Period</th>
+        <th>Refund Percentage</th>
+        <th>Processing Time</th>
+    </tr>
 
+    <tr>
+        <td>48+ hours prior to pick-up</td>
+        <td>100% Full Refund</td>
+        <td>3 - 5 Business Days</td>
+    </tr>
+
+    <tr>
+        <td>24 to 48 hours prior to pick-up</td>
+        <td>50% Refund</td>
+        <td>5 - 7 Business Days</td>
+    </tr>
+
+    <tr>
+        <td>Less than 24 hours / No Show</td>
+        <td>No Refund</td>
+        <td>N/A</td>
+    </tr>
+</table>
+<br>
+<hr>
+
+<h3>Acknowledgment & Acceptance</h3>
+<form method="post" asp-action="Checkout" onsubmit="acceptTerms()">
     <p>
         <label>
-            First name:
-            <input type="text" name="fname" size="25" maxlength="30" required onfocus="focusField(this)" onblur="blurField(this)">
+            <input type="checkbox" name="agree_terms" value="accepted" required>
+            I have read and agree to the <strong>Terms and conditions Policy.</strong>
         </label>
     </p>
-
     <p>
-        <label>
-            Last name:
-            <input type="text" name="lname" size="25" maxlength="30" required onfocus="focusField(this)" onblur="blurField(this)">
-        </label>
-    </p>
-
-    <p>
-        <label>
-            Email address:
-            <input type="email" name="email" placeholder="example@email.com" required onfocus="focusField(this)" onblur="blurField(this)">
-        </label>
-    </p>
-
-    <p>Inquiry / Subject</p>
-    <select name="subject">
-        <option>General Inquiry</option>
-        <option>Customer Feedback</option>
-        <option>Technical Support</option>
-        <option>Others</option>
-    </select>
-
-    <p>
-                
-        <textarea name="feedback" rows="10" cols="30" style="color: rgb(99, 99, 99);" onfocus="clearFeedback(this)">Your feedback or massage about our service:</textarea>
-    </p>
-            
-    <p>
-        <input type="submit" value="Submit" onclick="validateContact()">
-        <input type="reset" value="Clear">
+        <input type="submit" value="Confirm & Accept">
     </p>
 </form>
-
-
-
+<br>
+<hr>
